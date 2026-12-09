@@ -1,0 +1,9 @@
+# Ahead-of-time: type hints make Catalyst compile when program() builds the function.
+# <Z0 Z1> after CNOT = <Z1> before it = cos(0.5).
+circuit = "../../circuits/quickstart/aot.py"
+name = "qs-aot"
+
+[[calls]]
+label = "x=0.3 y=0.5"
+args = [0.3, 0.5]
+expect = 0.8775825618903728

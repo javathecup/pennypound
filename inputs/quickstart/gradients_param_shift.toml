@@ -1,0 +1,12 @@
+# Same gradients through parameter-shift instead of adjoint: the numbers must agree.
+circuit = "../../circuits/quickstart/gradients.py"
+name = "qs-gradients-param-shift"
+
+[options]
+diff_method = "parameter-shift"
+method = "auto"
+
+[[calls]]
+label = "x=0.4"
+args = [0.4]
+expect = [-0.3894183423086505, [-0.19470917115432526, 0.19470917115432526]]

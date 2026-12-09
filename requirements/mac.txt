@@ -1,0 +1,2 @@
+# Apple Silicon only: Metal via MLX (decoderkit experiments).
+mlx>=0.25; sys_platform == "darwin" and platform_machine == "arm64"

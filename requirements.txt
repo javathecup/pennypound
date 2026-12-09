@@ -1,0 +1,14 @@
+# Full Mac development setup (scripts/setup.sh). Split by layer in requirements/:
+#   core.txt  quantum stack (Catalyst + Lightning wheels)   -> needed everywhere
+#   api.txt   FastAPI layer                                 -> optional
+#   mac.txt   MLX / Metal                                   -> Apple Silicon only
+#   devices.txt  lightning.kokkos + optax (measured best fit) -> optional
+#   tui.txt   rich + urwid, vendored in vendor/wheels/      -> `pennypound tui`, formatted output
+# PennyLane comes from source (editable) at the tag matching the Catalyst wheel; scripts/setup.sh clones it.
+-e ./vendor/pennylane
+-r requirements/core.txt
+-r requirements/api.txt
+-r requirements/mac.txt
+-r requirements/devices.txt
+-r requirements/tui.txt
+-e .

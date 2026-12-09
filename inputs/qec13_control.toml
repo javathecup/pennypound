@@ -1,0 +1,30 @@
+# The control: same circuit, plain simulator, no decoding. X/Y/Z must leave the stabilizers broken,
+# which proves the qec13 checks can fail.
+circuit = "../circuits/qec13.py"
+name = "qec13-control"
+
+[placement]
+backline = false
+
+[options]
+decode = false
+
+[[calls]]
+label = "I"
+args = [0]
+expect = [1.0, 1.0]
+
+[[calls]]
+label = "X"
+args = [1]
+expect = [-0.3333333333333333, 1.0]
+
+[[calls]]
+label = "Y"
+args = [2]
+expect = [-0.3333333333333333, -0.3333333333333333]
+
+[[calls]]
+label = "Z"
+args = [3]
+expect = [1.0, -0.3333333333333333]

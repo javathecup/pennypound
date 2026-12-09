@@ -1,0 +1,12 @@
+# 100 SGD steps from theta=0.5 converge to theta=pi, cost -1. The whole loop is one compiled program.
+circuit = "../../circuits/quickstart/optimize.py"
+name = "qs-optimize"
+
+[options]
+steps = 100
+learning_rate = 0.4
+
+[[calls]]
+label = "theta0=0.5"
+args = [0.5]
+expect = [3.141592653589793, -1.0]

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pennypound"
+version = "0.2.0"
+description = "PennyLane + Catalyst + Backline circuits as files, run from a CLI (and optionally over HTTP)"
+requires-python = ">=3.11"
+# Core only. Pin the quantum stack through requirements/core.txt (Mac) or the Docker base image.
+dependencies = [
+    "pennylane>=0.46.0b1",
+    "pennylane-catalyst>=0.16.0b1",
+    "pennylane-lightning>=0.46.0b1",
+    "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic>=2.7"]
+tui = ["rich==15.0.0", "urwid==5.2.1"]
+mac = ["mlx>=0.25; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[project.scripts]
+pennypound = "app.cli:main"
+
+[tool.setuptools]
+packages = ["app"]

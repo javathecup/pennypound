@@ -1,0 +1,7 @@
+# Must FAIL with SIGABRT under --isolate, while the caller survives.
+circuit = "crash.py"
+name = "fixture-crash"
+
+[[calls]]
+label = "never reached"
+args = [0]

@@ -1,0 +1,13 @@
+# catalyst.measure: RX(pi) always measures 1, RX(0) always 0.
+circuit = "../../circuits/quickstart/mid_circuit.py"
+name = "qs-mid-circuit"
+
+[[calls]]
+label = "x=pi"
+args = [3.141592653589793]
+expect = true
+
+[[calls]]
+label = "x=0"
+args = [0.0]
+expect = false

@@ -1,0 +1,10 @@
+# Terminal UI: rich (formatted CLI output, live logs) + urwid (`pennypound tui`).
+# Vendored: the wheels and their dependencies live in vendor/wheels/ (committed), so this installs
+# offline and can't drift. Refresh with scripts/vendor-wheels.sh.
+--find-links ../vendor/wheels
+rich==15.0.0
+urwid==5.2.1
+markdown-it-py==4.3.0
+mdurl==0.1.2
+pygments==2.21.0
+wcwidth==0.9.6

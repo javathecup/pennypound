@@ -1,0 +1,16 @@
+name = "smoke"
+description = "Seconds, never compiles: every component is installed, wired and answering."
+
+[[steps]]
+title = "components healthy (doctor)"
+kind = "doctor"
+
+[[steps]]
+title = "every input and fixture is valid"
+kind = "validate"
+inputs = ["inputs/*.toml", "scenarios/fixtures/*.toml"]
+
+[[steps]]
+title = "HTTP handlers answer"
+kind = "api"
+routes = ["/health", "/setup"]

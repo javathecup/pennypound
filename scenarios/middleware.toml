@@ -1,0 +1,43 @@
+name = "middleware"
+description = """The Catalyst process middleware: every quick-start sample compiled in parallel isolated
+processes, a native crash contained, a hang killed by timeout, and the caller still healthy afterwards."""
+
+[[steps]]
+title = "quick-start samples valid (no compile)"
+kind = "validate"
+inputs = ["inputs/quickstart/*.toml"]
+
+[[steps]]
+title = "all samples, 4 isolated processes in parallel"
+kind = "run"
+inputs = ["inputs/quickstart/*.toml"]
+isolate = true
+max_workers = 4
+timeout_s = 300
+
+[[steps]]
+title = "native crash is contained (SIGABRT)"
+kind = "run"
+inputs = ["scenarios/fixtures/unsafe/crash.toml"]
+expect = "fail"
+isolate = true
+error_contains = "SIGABRT"
+skip_validate_in_dry_run = true
+
+[[steps]]
+title = "hang is killed by the timeout"
+kind = "run"
+inputs = ["scenarios/fixtures/unsafe/hang.toml"]
+expect = "fail"
+timeout_s = 8
+error_contains = "timeout"
+skip_validate_in_dry_run = true
+
+[[steps]]
+title = "caller still healthy: in-process run after crash and hang"
+kind = "run"
+inputs = ["inputs/quickstart/basic.toml"]
+
+[[steps]]
+title = "run directories complete, native stderr captured"
+kind = "artifacts"

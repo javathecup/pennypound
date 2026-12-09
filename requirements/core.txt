@@ -1,0 +1,7 @@
+# Core quantum stack: what `app` (minus the HTTP layer) needs to compile and run circuits.
+# PennyLane itself comes from source on the Mac (requirements.txt adds -e ./vendor/pennylane);
+# in Docker it comes from the pennylane-lightning image.
+-f https://github.com/PennyLaneAI/pennylane-lightning/releases/expanded_assets/v0.46.0b1
+-f https://github.com/PennyLaneAI/catalyst/releases/expanded_assets/v0.16.0b1
+pennylane-lightning==0.46.0b1
+pennylane-catalyst==0.16.0b1

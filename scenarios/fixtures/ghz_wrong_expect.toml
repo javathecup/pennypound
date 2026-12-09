@@ -1,0 +1,14 @@
+# Negative fixture: a correct circuit with a deliberately wrong expectation (null.qubit returns 0s,
+# this expects 1s). A lifecycle step runs it with expect = "fail" to prove the checks can catch a
+# wrong result, so a green run means something.
+circuit = "../../circuits/ghz_steane.py"
+name = "ghz-wrong-expect"
+
+[options]
+n_qubits = 3
+shots = 2
+
+[[calls]]
+label = "ghz"
+args = []
+expect = [[1, 1, 1], [1, 1, 1]]

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python *)",
+      "Bash(.venv/bin/uvicorn *)",
+      "Bash(uvicorn app.main:app *)",
+      "Bash(uv pip install --python .venv/bin/python -r requirements.txt)",
+      "Bash(curl -s localhost:8000/*)",
+      "Bash(curl -s -X POST localhost:8000/*)"
+    ]
+  }
+}

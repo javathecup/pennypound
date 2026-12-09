@@ -1,0 +1,53 @@
+name = "usecase"
+description = """Quantum magnet study, end to end: does the simulation match exact physics, how many spins does the
+question need, where is the phase transition, and is a too-fast state preparation caught? Ends with
+the report (results/usecase/report.md). About 30 s."""
+
+[[steps]]
+title = "stack, compiler and simulators ready"
+kind = "doctor"
+only = ["stack", "toolchain", "simulator", "devices"]
+
+[[steps]]
+title = "every study input valid (no compile)"
+kind = "validate"
+inputs = ["inputs/usecase/*.toml", "scenarios/fixtures/usecase_fast_ramp.toml"]
+
+[[steps]]
+title = "quench, 4-12 spins: matches exact dynamics"
+kind = "run"
+inputs = ["inputs/usecase/quench_n04.toml", "inputs/usecase/quench_n08.toml", "inputs/usecase/quench_n12.toml"]
+
+[[steps]]
+title = "quench, 16-20 spins: the size the question needs"
+kind = "run"
+inputs = ["inputs/usecase/quench_n16.toml", "inputs/usecase/quench_n20.toml"]
+
+[[steps]]
+title = "phase diagram, 8 and 12 spins: order vs field"
+kind = "run"
+inputs = ["inputs/usecase/phase_n08.toml", "inputs/usecase/phase_n12.toml"]
+
+[[steps]]
+title = "negative: a ramp too fast for 12 spins is caught"
+kind = "run"
+inputs = ["scenarios/fixtures/usecase_fast_ramp.toml"]
+expect = "fail"
+
+[[steps]]
+title = "run directories complete"
+kind = "artifacts"
+
+[[steps]]
+title = "report: what the study found"
+kind = "shell"
+command = "PP_PLAIN=1 .venv/bin/python scripts/usecase_report.py"
+dry_run_command = ".venv/bin/python -c 'import ast,sys; ast.parse(open(\"scripts/usecase_report.py\").read())'"
+
+[[steps]]
+title = "guard: past the classical limit, stop and write QUANTUM-REQUIRED.txt"
+kind = "run"
+inputs = ["scenarios/fixtures/usecase_quantum_required.toml"]
+limits = {max_wires = 24}
+expect = "fail"
+error_contains = "classical limit"

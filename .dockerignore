@@ -1,0 +1,7 @@
+*
+!app/
+!circuits/
+!inputs/
+!demos/hgp_decoder.c
+!pyproject.toml
+**/__pycache__

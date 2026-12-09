@@ -1,0 +1,14 @@
+# for_loop: RY(0.3) on wires 0,1,2,3,0 -> wire 0 rotated 0.6; while_loop: 0.3 -> 0.6 -> 1.2;
+# cond flips wire 0. Expected: <Z0> = +-cos(0.6), <Z3> = cos(0.3) cos(1.2).
+circuit = "../../circuits/quickstart/control_flow.py"
+name = "qs-control-flow"
+
+[[calls]]
+label = "no flip"
+args = [0.3, 5, false]
+expect = [0.8253356149096783, 0.3461735849691837]
+
+[[calls]]
+label = "flip"
+args = [0.3, 5, true]
+expect = [-0.8253356149096783, 0.3461735849691837]

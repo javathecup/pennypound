@@ -1,0 +1,12 @@
+# d<Z>/dx = -sin(0.4); jacobian of probs = [-sin(0.4)/2, +sin(0.4)/2]. Adjoint differentiation.
+circuit = "../../circuits/quickstart/gradients.py"
+name = "qs-gradients"
+
+[options]
+diff_method = "adjoint"
+method = "auto"
+
+[[calls]]
+label = "x=0.4"
+args = [0.4]
+expect = [-0.3894183423086505, [-0.19470917115432526, 0.19470917115432526]]

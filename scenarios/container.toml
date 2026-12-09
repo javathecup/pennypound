@@ -1,0 +1,26 @@
+name = "container"
+description = """The same lifecycle inside the Linux container (scripts/docker.sh): stack and decoders,
+demo 2 with Backline and as the control, and the negative case. Needs Colima running and the images
+built (scripts/docker.sh base && scripts/docker.sh build)."""
+
+[[steps]]
+title = "Docker and images present (doctor)"
+kind = "doctor"
+only = ["container"]
+allow_warn = false
+
+[[steps]]
+title = "components healthy inside the container"
+kind = "container"
+args = ["doctor", "--skip", "container", "source"]
+
+[[steps]]
+title = "demo 2 + control in Linux"
+kind = "container"
+args = ["run", "inputs/qec13.toml", "inputs/qec13_control.toml"]
+
+[[steps]]
+title = "negative in Linux: a wrong expectation fails the run"
+kind = "container"
+args = ["run", "scenarios/fixtures/ghz_wrong_expect.toml"]
+expect = "fail"

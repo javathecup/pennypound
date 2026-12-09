@@ -1,0 +1,7 @@
+# Must FAIL by timeout: the runtime kills the process after timeout_s.
+circuit = "hang.py"
+name = "fixture-hang"
+
+[[calls]]
+label = "never reached"
+args = [0]

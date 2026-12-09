@@ -1,0 +1,13 @@
+# Quick start, first example: qjit (JIT) compiles on the first call; later calls reuse it.
+circuit = "../../circuits/quickstart/basic.py"
+name = "qs-basic"
+
+[[calls]]
+label = "theta=0.7"
+args = [0.7]
+expect = 0.0
+
+[[calls]]
+label = "theta=2.1 (same compiled program)"
+args = [2.1]
+expect = 0.0

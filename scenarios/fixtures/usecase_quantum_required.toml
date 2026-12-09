@@ -1,0 +1,11 @@
+# The classical guard: a 26-spin quench with a hard cap of 24 qubits must stop before compiling,
+# with status quantum-required and a QUANTUM-REQUIRED.txt report (scenarios/usecase.toml sets the cap).
+circuit = "../../circuits/usecase/ising_quench.py"
+name = "quench-n26-guarded"
+
+[options]
+n = 26
+
+[[calls]]
+label = "t=2"
+args = [1.0, 2.0, 40]

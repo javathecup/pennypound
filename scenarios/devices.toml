@@ -1,0 +1,25 @@
+name = "devices"
+description = """Same circuit files on each Catalyst device that fits this Mac: every quick-start sample on
+lightning.qubit and lightning.kokkos, and demo 2 over Backline with Kokkos as the controller."""
+
+[[steps]]
+title = "quick-start samples on lightning.qubit"
+kind = "run"
+inputs = ["inputs/quickstart/*.toml"]
+placement = {device = "lightning.qubit"}
+
+[[steps]]
+title = "quick-start samples on lightning.kokkos"
+kind = "run"
+inputs = ["inputs/quickstart/*.toml"]
+placement = {device = "lightning.kokkos"}
+
+[[steps]]
+title = "demo 2 over Backline, Kokkos controller"
+kind = "run"
+inputs = ["inputs/qec13.toml"]
+placement = {device = "lightning.kokkos"}
+
+[[steps]]
+title = "run directories complete"
+kind = "artifacts"

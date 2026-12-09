@@ -1,0 +1,31 @@
+# Backline demo 2 on this machine: inject each error kind on every data qubit, decode, check stabilizers.
+circuit = "../circuits/qec13.py"
+name = "qec13"
+
+[placement]
+backline = true
+decoder = "hgp"
+device = "lightning.qubit"
+
+[options]
+decode = true
+
+[[calls]]
+label = "I"
+args = [0]
+expect = [1.0, 1.0]
+
+[[calls]]
+label = "X"
+args = [1]
+expect = [1.0, 1.0]
+
+[[calls]]
+label = "Y"
+args = [2]
+expect = [1.0, 1.0]
+
+[[calls]]
+label = "Z"
+args = [3]
+expect = [1.0, 1.0]

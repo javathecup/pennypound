@@ -1,0 +1,52 @@
+name = "full"
+description = """The whole lifecycle on this machine: check components, validate files, compile and run
+demo 2 with Backline and as the control, demo 1 with Steane, prove a wrong result is caught, check the
+run directories, and query the HTTP layer. About 2.5 minutes (two Catalyst compiles)."""
+
+[[steps]]
+title = "components healthy (doctor)"
+kind = "doctor"
+skip = ["container"]
+
+[[steps]]
+title = "inputs valid before spending compile time"
+kind = "validate"
+inputs = ["inputs/*.toml", "scenarios/fixtures/*.toml"]
+
+[[steps]]
+title = "demo 2 with Backline corrects I/X/Y/Z"
+kind = "run"
+inputs = ["inputs/qec13.toml"]
+expect = "pass"
+
+[[steps]]
+title = "control: without decoding, errors stay"
+kind = "run"
+inputs = ["inputs/qec13_control.toml"]
+expect = "pass"
+
+[[steps]]
+title = "demo 1: Steane-encoded GHZ over Backline"
+kind = "run"
+inputs = ["inputs/ghz_steane.toml"]
+expect = "pass"
+
+[[steps]]
+title = "negative: a wrong expectation is caught"
+kind = "run"
+inputs = ["scenarios/fixtures/ghz_wrong_expect.toml"]
+expect = "fail"
+
+[[steps]]
+title = "run directories complete and consistent"
+kind = "artifacts"
+
+[[steps]]
+title = "HTTP handlers answer"
+kind = "api"
+
+[[steps]]
+title = "TUI: run a circuit with ^R in a real terminal, open runs, quit"
+kind = "shell"
+command = ".venv/bin/python scripts/tui_smoke.py"
+dry_run_command = ".venv/bin/python -c 'import urwid, app.tui'"

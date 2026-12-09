@@ -1,0 +1,13 @@
+# Backline demo 1: logical GHZ, Steane-encoded by Catalyst, precompiled Steane decoder over memcpy.
+# On null.qubit every sample is [0, 0, 0] by design.
+circuit = "../circuits/ghz_steane.py"
+name = "ghz-steane"
+
+[options]
+n_qubits = 3
+shots = 5
+
+[[calls]]
+label = "ghz"
+args = []
+expect = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]
