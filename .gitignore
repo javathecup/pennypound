@@ -5,3 +5,7 @@ pennylane-lightning/
 results/
 vendor/*
 !vendor/wheels/
+
+# macOS
+.DS_Store
+._*
