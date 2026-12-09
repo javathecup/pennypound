@@ -1,4 +1,4 @@
-# pennypound
+# **PennyLane + Catalyst + Backline** on a Macbook Pro
 
 **Run quantum circuits as plain files, from your terminal, with error correction decoded live on your own machine.**
 
