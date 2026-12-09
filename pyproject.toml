@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,9 @@ name = "pennypound"
 version = "0.2.0"
 description = "PennyLane + Catalyst + Backline circuits as files, run from a CLI (and optionally over HTTP)"
 requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 # Core only. Pin the quantum stack through requirements/core.txt (Mac) or the Docker base image.
 dependencies = [
     "pennylane>=0.46.0b1",
